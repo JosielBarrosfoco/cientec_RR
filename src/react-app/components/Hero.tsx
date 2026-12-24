@@ -1,3 +1,4 @@
+import { Award } from 'lucide-react';
 import { photo } from '@/react-app/content/site';
 
 /**
@@ -55,6 +56,15 @@ export default function Hero() {
               Conhecer as áreas de atuação
             </a>
           </div>
+          <a
+            href="#premiacoes"
+            className="mt-6 inline-flex items-center gap-3 py-2 font-medium underline decoration-white/40 underline-offset-4 transition-colors hover:decoration-white"
+          >
+            <Award size={24} className="shrink-0 text-complement" aria-hidden="true" />
+            <span>
+              Projeto Comercial 360 premiado no <span className="whitespace-nowrap">E-commerce.BR</span> 2026
+            </span>
+          </a>
         </div>
 
         <div className="relative mx-auto aspect-[560/578] w-full max-w-[35rem]">

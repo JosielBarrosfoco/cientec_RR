@@ -74,6 +74,15 @@ test("a seção de parceiros mostra os três logotipos", async ({ page }) => {
   }
 });
 
+test("premiações e notícias aparecem com os links corretos", async ({ page }) => {
+  await page.goto("/");
+  const section = page.locator("#premiacoes");
+  await expect(section.getByRole("heading", { name: /Comercial 360 é premiado/ })).toBeVisible();
+  for (const [name, host] of [[/Folha BV/, "folhabv.com.br"], [/^MDIC/, "gov.br/mdic"], [/^ABDI/, "abdi.com.br"]] as const) {
+    await expect(section.getByRole("link", { name })).toHaveAttribute("href", new RegExp(`^https://www\\.${host.replaceAll(".", "\\.")}`));
+  }
+});
+
 test("a seção de futuro mostra o mapa e as quatro frentes, com ou sem animação", async ({ page }) => {
   for (const reducedMotion of ["no-preference", "reduce"] as const) {
     await page.emulateMedia({ reducedMotion });

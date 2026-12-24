@@ -37,7 +37,7 @@ export default function Header() {
             />
           </a>
 
-          <div className="hidden items-center gap-7 lg:flex">
+          <div className="hidden items-center gap-7 xl:flex">
             {navigation.map((item) => (
               <a
                 key={item.href}
@@ -59,7 +59,7 @@ export default function Header() {
             aria-label={open ? 'Fechar menu' : 'Abrir menu'}
             aria-expanded={open}
             aria-controls="menu-celular"
-            className="-mr-2 inline-flex h-12 w-12 items-center justify-center rounded-lg text-ink lg:hidden"
+            className="-mr-2 inline-flex h-12 w-12 items-center justify-center rounded-lg text-ink xl:hidden"
           >
             {open ? <X size={26} aria-hidden="true" /> : <Menu size={26} aria-hidden="true" />}
           </button>
@@ -69,7 +69,7 @@ export default function Header() {
       {open && (
         <div
           id="menu-celular"
-          className="menu-panel absolute inset-x-0 top-full border-b border-line bg-white shadow-[0_16px_24px_-12px_rgb(12_43_64/0.2)] lg:hidden"
+          className="menu-panel absolute inset-x-0 top-full border-b border-line bg-white shadow-[0_16px_24px_-12px_rgb(12_43_64/0.2)] xl:hidden"
         >
           <div className="shell flex flex-col py-4">
             {navigation.map((item) => (

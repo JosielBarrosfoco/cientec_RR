@@ -13,6 +13,7 @@ export const navigation = [
   { name: 'Sobre', href: '#sobre' },
   { name: 'Áreas de atuação', href: '#areas' },
   { name: 'Resultados', href: '#resultados' },
+  { name: 'Premiações', href: '#premiacoes' },
   { name: 'Diretoria', href: '#diretoria' },
   { name: 'Como participar', href: '#participar' },
 ];
@@ -67,4 +68,29 @@ export const partners = [
   { name: 'ABDI — Agência Brasileira de Desenvolvimento Industrial', image: '/images/parceiros/abdi.svg', width: 172, height: 88 },
   { name: 'Ministério do Desenvolvimento, Indústria, Comércio e Serviços — Governo do Brasil', image: '/images/parceiros/mdic-governo-do-brasil.png', width: 323, height: 64 },
   { name: 'Sebrae', image: '/images/parceiros/sebrae.svg', width: 156, height: 83 },
+];
+
+/** Notícias publicadas por terceiros. Use o título original e confira o link antes de incluir. */
+export const news = [
+  {
+    source: 'Folha BV',
+    date: '2026-12-11',
+    dateLabel: '11 de dezembro de 2026',
+    title: 'Projeto de Roraima está entre oito iniciativas nacionais selecionadas para impulsionar pequenos negócios',
+    href: 'https://www.folhabv.com.br/inovacao-e-tech/projeto-de-roraima-esta-entre-oito-iniciativas-nacionais-selecionadas-para-impulsionar-pequenos-negocios/',
+  },
+  {
+    source: 'MDIC',
+    date: '2026-12-09',
+    dateLabel: '9 de dezembro de 2026',
+    title: 'MDIC premia projetos para expansão regional do comércio eletrônico, com atendimento a 1,7 mil pequenos negócios',
+    href: 'https://www.gov.br/mdic/pt-br/assuntos/noticias/2026/dezembro/mdic-premia-projetos-para-expansao-regional-do-comercio-eletronico-com-atendimento-a-1-7-mil-pequenos-negocios',
+  },
+  {
+    source: 'ABDI',
+    date: '2026-12-08',
+    dateLabel: '8 de dezembro de 2026',
+    title: 'ABDI e MDIC premiam soluções que impulsionam o comércio eletrônico de pequenos negócios',
+    href: 'https://www.abdi.com.br/abdi-e-mdic-premiam-solucoes-que-impulsionam-o-comercio-eletronico-de-pequenos-negocios/',
+  },
 ];

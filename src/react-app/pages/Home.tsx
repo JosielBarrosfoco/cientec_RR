@@ -2,6 +2,7 @@ import Header from '@/react-app/components/Header';
 import Hero from '@/react-app/components/Hero';
 import About from '@/react-app/components/About';
 import Services from '@/react-app/components/Services';
+import Awards from '@/react-app/components/Awards';
 import Future from '@/react-app/components/Future';
 import Team from '@/react-app/components/Team';
 import Evidence from '@/react-app/components/Evidence';
@@ -20,6 +21,7 @@ export default function Home() {
         <About />
         <Services />
         <Evidence />
+        <Awards />
         <Future />
         <Team />
         <Partners />

@@ -151,6 +151,14 @@
       animation-range: entry 55% cover 52%;
     }
 
+    .award-hex {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: lift linear both;
+      animation-timeline: view();
+      animation-range: entry 60% cover 40%;
+    }
+
     .crowd {
       animation: reveal linear both;
       animation-timeline: view();
@@ -186,6 +194,15 @@
   from {
     opacity: 0;
     transform: scale(0.6);
+  }
+}
+
+@keyframes lift {
+  from {
+    transform: scale(0.8);
+  }
+  to {
+    transform: scale(1);
   }
 }
 
