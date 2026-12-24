@@ -1,5 +1,7 @@
 import type { FormEvent } from 'react';
-import { MapPin, Phone, Mail, Clock, Send } from 'lucide-react';
+import { contact } from '@/react-app/content/site';
+
+const mapQuery = encodeURIComponent(contact.mapQuery);
 
 export default function Contact() {
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
@@ -12,159 +14,104 @@ export default function Contact() {
       '',
       String(formData.get('message') || ''),
     ].join('\n');
-    window.location.href = `mailto:cientecrr@gmail.com?subject=${encodeURIComponent('Contato pelo site do CIENTEC-RR')}&body=${encodeURIComponent(body)}`;
+    window.location.href = `mailto:${contact.email}?subject=${encodeURIComponent('Contato pelo site do CIENTEC-RR')}&body=${encodeURIComponent(body)}`;
   };
+
   return (
-    <section id="contato" className="py-24 bg-neutral-100">
-      <div className="max-w-7xl mx-auto px-6 lg:px-8">
-        <div className="text-center mb-16">
-          <div className="inline-block px-4 py-2 bg-white rounded-full border border-neutral-200 mb-6">
-            <span className="text-sm font-semibold text-primary">Entre em Contato</span>
-          </div>
-          <h2 className="font-display text-4xl lg:text-5xl font-bold text-primary-dark mb-4">
-            Contato
-          </h2>
-          <p className="text-xl text-text/80 max-w-3xl mx-auto">
-            Estamos aqui para ouvir você. Entre em contato e vamos conversar sobre como podemos trabalhar juntos.
-          </p>
-        </div>
+    <section id="contato" className="bg-white py-20 lg:py-28">
+      <div className="shell">
+        <h2 className="section-title">Contato</h2>
+        <p className="mt-6 max-w-[40rem] text-lg leading-relaxed text-slate">
+          Estamos aqui para ouvir você. Entre em contato e vamos conversar sobre como podemos trabalhar juntos.
+        </p>
 
-        <div className="grid lg:grid-cols-2 gap-12">
-          {/* Contact Information */}
-          <div className="space-y-6">
-            <div className="flex items-start space-x-4 bg-white p-6 rounded-2xl border border-neutral-200">
-              <div className="w-12 h-12 bg-primary rounded-xl flex items-center justify-center flex-shrink-0">
-                <MapPin className="text-white" size={24} />
-              </div>
-              <div>
-                <h3 className="text-lg font-bold text-primary-dark mb-2">Endereço</h3>
-                <p className="text-text/80 leading-relaxed">
-                  Av. Brigadeiro Eduardo Gomes, 74<br />
-                  Bairro dos Estados<br />
-                  Boa Vista-Roraima<br />
-                  CEP: 69.305-455
-                </p>
-              </div>
+        <div className="mt-12 grid gap-14 lg:grid-cols-[1fr_1.35fr] lg:gap-20">
+          <dl className="grid content-start gap-8 sm:grid-cols-2 lg:grid-cols-1">
+            <div>
+              <dt className="font-semibold text-primary-dark">WhatsApp e telefone</dt>
+              <dd className="mt-1 leading-relaxed">
+                <a href={contact.phoneHref} className="link inline-block py-1 text-lg">{contact.phoneLabel}</a>
+                <br />
+                <a href={contact.whatsappHref} target="_blank" rel="noopener noreferrer" className="link inline-block py-1">
+                  Abrir conversa no WhatsApp
+                </a>
+              </dd>
             </div>
-
-            <div className="flex items-start space-x-4 bg-white p-6 rounded-2xl border border-neutral-200">
-              <div className="w-12 h-12 bg-accent rounded-xl flex items-center justify-center flex-shrink-0">
-                <Phone className="text-white" size={24} />
-              </div>
-              <div>
-                <h3 className="text-lg font-bold text-primary-dark mb-2">Telefone</h3>
-                <p className="text-text/80">
-                  <a href="tel:+5595991597963" className="hover:text-primary">+55 (95) 99159-7963</a>
-                </p>
-              </div>
+            <div>
+              <dt className="font-semibold text-primary-dark">E-mail</dt>
+              <dd className="mt-1">
+                <a href={`mailto:${contact.email}`} className="link inline-block py-1 text-lg">{contact.email}</a>
+              </dd>
             </div>
-
-            <div className="flex items-start space-x-4 bg-white p-6 rounded-2xl border border-neutral-200">
-              <div className="w-12 h-12 bg-primary-light rounded-xl flex items-center justify-center flex-shrink-0">
-                <Mail className="text-white" size={24} />
-              </div>
-              <div>
-                <h3 className="text-lg font-bold text-primary-dark mb-2">E-mail</h3>
-                <p className="text-text/80">
-                  <a href="mailto:cientecrr@gmail.com" className="hover:text-primary">cientecrr@gmail.com</a>
-                </p>
-              </div>
+            <div>
+              <dt className="font-semibold text-primary-dark">Endereço</dt>
+              <dd className="mt-1 leading-relaxed text-slate">
+                Av. Brigadeiro Eduardo Gomes, 74
+                <br />
+                Bairro dos Estados, Boa Vista/RR
+                <br />
+                CEP 69305-455
+              </dd>
             </div>
-
-            <div className="flex items-start space-x-4 bg-white p-6 rounded-2xl border border-neutral-200">
-              <div className="w-12 h-12 bg-complement rounded-xl flex items-center justify-center flex-shrink-0">
-                <Clock className="text-white" size={24} />
-              </div>
-              <div>
-                <h3 className="text-lg font-bold text-primary-dark mb-2">Horário de Atendimento</h3>
-                <p className="text-text/80">
-                  Segunda a Sexta: 8h às 18h<br />
-                  Sábado: 8h às 12h
-                </p>
-              </div>
+            <div>
+              <dt className="font-semibold text-primary-dark">Horário de atendimento</dt>
+              <dd className="mt-1 leading-relaxed text-slate">
+                Segunda a sexta: 8h às 18h
+                <br />
+                Sábado: 8h às 12h
+              </dd>
             </div>
-          </div>
+          </dl>
 
-          {/* Contact Form */}
-          <div className="bg-white p-8 rounded-2xl border border-neutral-200">
-            <h3 className="text-2xl font-bold text-primary-dark mb-6">Envie uma Mensagem</h3>
-            <form className="space-y-5" onSubmit={handleSubmit}>
-              <div>
-                <label htmlFor="name" className="block text-sm font-semibold text-text mb-2">
-                  Nome Completo
-                </label>
-                <input
-                  type="text"
-                  id="name"
-                  name="name"
-                  required
-                  className="w-full px-4 py-3 rounded-xl border border-neutral-200 focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all outline-none"
-                  placeholder="Seu nome"
-                />
-              </div>
-              <div>
-                <label htmlFor="email" className="block text-sm font-semibold text-text mb-2">
-                  E-mail
-                </label>
-                <input
-                  type="email"
-                  id="email"
-                  name="email"
-                  required
-                  className="w-full px-4 py-3 rounded-xl border border-neutral-200 focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all outline-none"
-                  placeholder="seu@email.com"
-                />
-              </div>
-              <div>
-                <label htmlFor="phone" className="block text-sm font-semibold text-text mb-2">
-                  Telefone
-                </label>
-                <input
-                  type="tel"
-                  id="phone"
-                  name="phone"
-                  className="w-full px-4 py-3 rounded-xl border border-neutral-200 focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all outline-none"
-                  placeholder="(00) 00000-0000"
-                />
-              </div>
-              <div>
-                <label htmlFor="message" className="block text-sm font-semibold text-text mb-2">
-                  Mensagem
-                </label>
-                <textarea
-                  id="message"
-                  name="message"
-                  required
-                  rows={4}
-                  className="w-full px-4 py-3 rounded-xl border border-neutral-200 focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all outline-none resize-none"
-                  placeholder="Como podemos ajudar?"
-                ></textarea>
-              </div>
-              <p className="text-xs text-text/70">Ao enviar, seu aplicativo de e-mail será aberto para revisar a mensagem antes do envio.</p>
-              <button
-                type="submit"
-                className="w-full inline-flex items-center justify-center py-4 px-6 bg-primary text-white font-bold rounded-xl hover:bg-accent hover:shadow-lg transform hover:scale-105 transition-all duration-300"
-              >
-                Enviar Mensagem
-                <Send className="ml-2" size={20} />
+          <form className="grid gap-5 rounded-2xl bg-mist p-6 sm:grid-cols-2 sm:p-10" onSubmit={handleSubmit}>
+            <h3 className="font-display text-2xl font-semibold text-primary-dark sm:col-span-2">Envie uma mensagem</h3>
+            <div className="sm:col-span-2">
+              <label htmlFor="name" className="mb-2 block font-medium">Nome completo</label>
+              <input type="text" id="name" name="name" autoComplete="name" required className="input" />
+            </div>
+            <div>
+              <label htmlFor="email" className="mb-2 block font-medium">E-mail</label>
+              <input type="email" id="email" name="email" autoComplete="email" required className="input" />
+            </div>
+            <div>
+              <label htmlFor="phone" className="mb-2 block font-medium">
+                Telefone <span className="font-normal text-slate">(opcional)</span>
+              </label>
+              <input type="tel" id="phone" name="phone" autoComplete="tel" className="input" />
+            </div>
+            <div className="sm:col-span-2">
+              <label htmlFor="message" className="mb-2 block font-medium">Mensagem</label>
+              <textarea id="message" name="message" required rows={5} className="input resize-y" />
+            </div>
+            <div className="sm:col-span-2">
+              <button type="submit" className="btn w-full bg-primary text-white hover:bg-primary-dark sm:w-auto">
+                Continuar no e-mail
               </button>
-            </form>
-          </div>
+              <p className="mt-3 text-[0.9375rem] leading-relaxed text-slate">
+                Seu aplicativo de e-mail será aberto para você revisar a mensagem antes do envio.
+              </p>
+            </div>
+          </form>
         </div>
 
-        {/* Map */}
-        <div className="mt-16 rounded-2xl overflow-hidden border border-neutral-200 h-96 shadow-lg">
+        <div className="mt-16 h-80 overflow-hidden rounded-2xl bg-mist lg:h-96">
           <iframe
-            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3988.8186!2d-60.6753!3d2.8235!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMsKwNDknMjQuNiJOIDYwwrA0MCczMS4xIlc!5e0!3m2!1spt-BR!2sbr!4v1234567890"
-            width="100%"
-            height="100%"
-            style={{ border: 0 }}
+            src={`https://www.google.com/maps?q=${mapQuery}&hl=pt-BR&output=embed`}
+            className="h-full w-full border-0"
             allowFullScreen
             loading="lazy"
             referrerPolicy="no-referrer-when-downgrade"
-            title="Localização CienTec"
-          ></iframe>
+            title="Mapa com a localização do CIENTEC-RR em Boa Vista"
+          />
         </div>
+        <a
+          href={`https://www.google.com/maps/search/?api=1&query=${mapQuery}`}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="link mt-2 inline-block py-2"
+        >
+          Abrir no Google Maps
+        </a>
       </div>
     </section>
   );

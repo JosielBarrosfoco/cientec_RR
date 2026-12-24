@@ -1,9 +1,7 @@
-import z from "zod";
-
 /**
  * Types shared between the client and server go here.
  *
- * For example, we can add zod schemas for API input validation, and derive types from them:
+ * For example, after `import z from "zod"`, we can add zod schemas for API input validation, and derive types from them:
  *
  * export const TodoSchema = z.object({
  *   id: z.number(),
@@ -13,3 +11,4 @@ import z from "zod";
  *
  * export type TodoType = z.infer<typeof TodoSchema>;
  */
+export {};
