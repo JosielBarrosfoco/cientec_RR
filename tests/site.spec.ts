@@ -27,6 +27,32 @@ test("robots, sitemap, imagem social e 404 respondem corretamente", async ({ req
   expect((await request.get("/pagina-que-nao-existe")).status()).toBe(404);
 });
 
+test("os cabeçalhos de segurança estão ativos", async ({ request }) => {
+  const headers = (await request.get("/")).headers();
+  const csp = headers["content-security-policy"];
+  for (const rule of ["script-src 'self'", "object-src 'none'", "frame-ancestors 'none'", "base-uri 'none'"]) {
+    expect(csp).toContain(rule);
+  }
+  expect(csp).not.toContain("unsafe-eval");
+  expect(csp).not.toMatch(/script-src[^;]*unsafe-inline/);
+  expect(headers["x-content-type-options"]).toBe("nosniff");
+  expect(headers["x-frame-options"]).toBe("DENY");
+  expect(await (await request.get("/.well-known/security.txt")).text()).toContain("Contact: mailto:");
+});
+
+test("a política de segurança bloqueia scripts injetados", async ({ page }) => {
+  await page.goto("/");
+  const ran = await page.evaluate(async () => {
+    const script = document.createElement("script");
+    script.textContent = "window.__injetado = true";
+    document.body.append(script);
+    document.body.insertAdjacentHTML("beforeend", '<img src="data:," onerror="window.__injetado = true">');
+    await new Promise((resolve) => setTimeout(resolve, 300));
+    return "__injetado" in window;
+  });
+  expect(ran).toBe(false);
+});
+
 test("a página carrega sem erros, sem rolagem lateral e com todas as imagens", async ({ page }) => {
   const errors: string[] = [];
   page.on("pageerror", (error) => errors.push(error.message));

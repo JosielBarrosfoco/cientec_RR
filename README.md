@@ -33,3 +33,10 @@ existem respondem com `public/404.html` e status 404.
   [Impeccable](https://github.com/pbakaus/impeccable), [SVG Animation](https://github.com/iart-ai/web-animation-skills)
   e [Taste](https://github.com/Leonxlnx/taste-skill). A Taste inclui
   um hook que roda um script ao fim de cada resposta; revise antes de usar.
+
+## Segurança
+
+- `vercel.json` define a Content-Security-Policy e os demais cabeçalhos. Um serviço externo novo (mapa, vídeo, estatística)
+  só funciona depois de liberado ali.
+- O GitHub Actions roda testes, `npm audit`, CodeQL e Gitleaks em cada pull request e toda semana.
+- Para relatar uma falha, use o contato em `/.well-known/security.txt` (renovar a data `Expires` antes de 23/12/2027).

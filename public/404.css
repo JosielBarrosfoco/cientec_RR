@@ -1,0 +1,6 @@
+body { margin: 0; min-height: 100vh; display: grid; place-content: center; padding: 2rem; box-sizing: border-box; font-family: system-ui, sans-serif; color: #0c2b40; line-height: 1.6; }
+img { height: 4rem; width: auto; }
+h1 { margin: 2rem 0 0.5rem; font-size: 2rem; line-height: 1.2; color: #004b82; }
+p { margin: 0 0 1.5rem; max-width: 32rem; }
+a { justify-self: start; padding: 0.75rem 1.5rem; border-radius: 999px; background: #005a9c; color: #fff; font-weight: 600; text-decoration: none; }
+a:focus-visible { outline: 3px solid #007acc; outline-offset: 3px; }
