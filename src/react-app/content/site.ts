@@ -58,9 +58,13 @@ export const directors = [
   { name: 'Kátia Lopes', role: 'Diretora de Desenvolvimento, Projetos e Relações Institucionais', image: 'diretoria-katia-lopes', width: 269, height: 360, bio: 'Desenvolvimento de projetos e articulação institucional.' },
 ];
 
-/** Logotipos oficiais: não recolorir, cortar ou redesenhar. Usar fundo branco. */
+/**
+ * Logotipos oficiais: não recolorir, cortar ou redesenhar; usar fundo branco.
+ * Origem: manual da marca ABDI (2024), pacote de logomarcas do MDIC e portal do Sebrae.
+ * A ABDI fica à esquerda da marca do Governo do Brasil, como pede o manual dela.
+ */
 export const partners = [
-  { name: 'ABDI — Agência Brasileira de Desenvolvimento Industrial', image: '/images/parceiros/abdi.png', width: 160, height: 84 },
-  { name: 'Ministério do Desenvolvimento, Indústria, Comércio e Serviços — Governo do Brasil', image: '/images/parceiros/mdic-governo-do-brasil.png', width: 279, height: 58 },
-  { name: 'Sebrae', image: '/images/parceiros/sebrae.png', width: 152, height: 84 },
+  { name: 'ABDI — Agência Brasileira de Desenvolvimento Industrial', image: '/images/parceiros/abdi.svg', width: 172, height: 88 },
+  { name: 'Ministério do Desenvolvimento, Indústria, Comércio e Serviços — Governo do Brasil', image: '/images/parceiros/mdic-governo-do-brasil.png', width: 323, height: 64 },
+  { name: 'Sebrae', image: '/images/parceiros/sebrae.svg', width: 156, height: 83 },
 ];

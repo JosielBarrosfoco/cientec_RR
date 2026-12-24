@@ -17,6 +17,7 @@ export default function Partners() {
                 height={partner.height}
                 loading="lazy"
                 decoding="async"
+                className="h-auto max-w-full"
               />
             </li>
           ))}
