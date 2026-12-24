@@ -6,3 +6,21 @@ updates:
       interval: weekly
       day: monday
     open-pull-requests-limit: 5
+    # Espera uma semana antes de sugerir versões novas: pacotes adulterados costumam ser descobertos nesse prazo.
+    # Correções de segurança não esperam.
+    cooldown:
+      default-days: 7
+    groups:
+      react:
+        patterns: ["react", "react-dom", "@types/react", "@types/react-dom"]
+      ferramentas:
+        dependency-type: development
+        update-types: ["minor", "patch"]
+        exclude-patterns: ["@types/react", "@types/react-dom"]
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    cooldown:
+      default-days: 7
