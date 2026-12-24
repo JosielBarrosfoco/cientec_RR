@@ -26,7 +26,7 @@ export default function Footer() {
           <nav aria-label="Rodapé">
             <h2 className="font-semibold text-primary-dark">Navegação</h2>
             <ul className="mt-2">
-              {[...navigation, { name: 'Contato', href: '#contato' }].map((item) => (
+              {[...navigation, { name: 'Parceiros', href: '#parceiros' }, { name: 'Contato', href: '#contato' }].map((item) => (
                 <li key={item.href}>
                   <a href={item.href} className="inline-block py-1.5 text-slate underline-offset-4 hover:text-primary hover:underline">
                     {item.name}

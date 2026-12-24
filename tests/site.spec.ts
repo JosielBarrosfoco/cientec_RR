@@ -65,6 +65,15 @@ test("o menu do celular fecha com Esc e devolve o foco", async ({ page, isMobile
   await expect(page.getByRole("button", { name: "Abrir menu" })).toBeFocused();
 });
 
+test("a seção de parceiros mostra os três logotipos", async ({ page }) => {
+  await page.goto("/");
+  const section = page.locator("#parceiros");
+  await expect(section.getByRole("heading", { name: /Parceiros e instituições/ })).toBeVisible();
+  for (const name of [/ABDI/, /Ministério do Desenvolvimento/, /Sebrae/]) {
+    await expect(section.getByRole("img", { name })).toBeVisible();
+  }
+});
+
 test("o portfólio filtra, expande e abre a fotografia", async ({ page }) => {
   await page.goto("/");
   const items = page.locator("#resultados li:visible");

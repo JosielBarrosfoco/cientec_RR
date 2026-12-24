@@ -57,3 +57,10 @@ export const directors = [
   { name: 'Tyara Level', role: 'Diretora de Inovação e Tecnologia', image: 'diretoria-tyara-level', width: 354, height: 482, bio: 'Coordenação das frentes de inovação e tecnologia.' },
   { name: 'Kátia Lopes', role: 'Diretora de Desenvolvimento, Projetos e Relações Institucionais', image: 'diretoria-katia-lopes', width: 269, height: 360, bio: 'Desenvolvimento de projetos e articulação institucional.' },
 ];
+
+/** Logotipos oficiais: não recolorir, cortar ou redesenhar. Usar fundo branco. */
+export const partners = [
+  { name: 'ABDI — Agência Brasileira de Desenvolvimento Industrial', image: '/images/parceiros/abdi.png', width: 160, height: 84 },
+  { name: 'Ministério do Desenvolvimento, Indústria, Comércio e Serviços — Governo do Brasil', image: '/images/parceiros/mdic-governo-do-brasil.png', width: 279, height: 58 },
+  { name: 'Sebrae', image: '/images/parceiros/sebrae.png', width: 152, height: 84 },
+];
