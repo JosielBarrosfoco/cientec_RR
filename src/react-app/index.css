@@ -1,64 +1,144 @@
+@font-face {
+  font-family: 'Inter Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url('@fontsource-variable/inter/files/inter-latin-wght-normal.woff2') format('woff2-variations');
+}
+
+@font-face {
+  font-family: 'Poppins';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 600;
+  src: url('@fontsource/poppins/files/poppins-latin-600-normal.woff2') format('woff2');
+}
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-:root {
-  font-family: 'Inter', system-ui, Avenir, Helvetica, Arial, sans-serif;
-}
-
-.font-display {
-  font-family: 'Poppins', sans-serif;
-}
-
-html {
-  scroll-behavior: smooth;
-  background-color: #FFFFFF;
-}
-
-@layer utilities {
-  .text-gradient-primary {
-    @apply bg-clip-text text-transparent bg-gradient-to-r from-primary to-accent;
+@layer base {
+  html {
+    background-color: #ffffff;
+    scroll-padding-top: 5rem;
+    accent-color: #005a9c;
   }
-  
-  .bg-gradient-primary {
-    @apply bg-gradient-to-r from-primary to-accent;
-  }
-  
-  .hover-lift {
-    @apply transition-all duration-300 hover:-translate-y-1 hover:shadow-xl;
-  }
-}
 
-@keyframes float {
-  0%, 100% {
-    transform: translateY(0px);
+  body {
+    @apply font-sans text-ink antialiased;
   }
-  50% {
-    transform: translateY(-20px);
+
+  ::selection {
+    background-color: #ffc744;
+    color: #0c2b40;
   }
-}
 
-.animate-float {
-  animation: float 6s ease-in-out infinite;
-}
-
-.animation-delay-2000 {
-  animation-delay: 2s;
-}
-
-.animation-delay-4000 {
-  animation-delay: 4s;
-}
-
-@keyframes bounce-slow {
-  0%, 100% {
-    transform: translateY(0);
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
   }
-  50% {
-    transform: translateY(-10px);
+
+  p {
+    text-wrap: pretty;
+  }
+
+  :focus-visible {
+    outline: 3px solid #007acc;
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  .on-blue :focus-visible {
+    outline-color: #ffc744;
   }
 }
 
-.animate-bounce-slow {
-  animation: bounce-slow 3s ease-in-out infinite;
+@layer components {
+  .shell {
+    @apply mx-auto w-full max-w-7xl px-6 lg:px-8;
+  }
+
+  .section-title {
+    @apply font-display text-3xl font-semibold tracking-tight text-primary-dark sm:text-4xl lg:text-[2.75rem] lg:leading-[1.12];
+  }
+
+  .btn {
+    @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 py-3 text-base font-semibold;
+    transition: transform 160ms cubic-bezier(0.23, 1, 0.32, 1), background-color 160ms ease, color 160ms ease;
+  }
+
+  .btn:active {
+    transform: scale(0.97);
+  }
+
+  .link {
+    @apply font-semibold text-primary underline decoration-primary/40 underline-offset-4 hover:decoration-primary;
+    transition: text-decoration-color 160ms ease;
+  }
+
+  .input {
+    @apply w-full rounded-lg border border-field bg-white px-4 py-3 text-base text-ink placeholder:text-slate focus:border-primary focus:outline focus:outline-2 focus:outline-offset-0 focus:outline-primary;
+  }
+
+  /* Menu do celular e itens da galeria: entram a partir do estado visível. */
+  .menu-panel {
+    transition: opacity 180ms ease, transform 200ms cubic-bezier(0.23, 1, 0.32, 1);
+  }
+
+  .gallery-item {
+    transition: opacity 220ms ease;
+  }
+
+  @starting-style {
+    .menu-panel {
+      opacity: 0;
+      transform: translateY(-8px);
+    }
+
+    .gallery-item {
+      opacity: 0;
+    }
+  }
+}
+
+/* Única animação de entrada da página: as fotos do topo assentam no lugar. */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  .settle {
+    animation: settle 900ms cubic-bezier(0.23, 1, 0.32, 1) both;
+  }
+
+  .settle-2 {
+    animation-delay: 60ms;
+  }
+
+  .settle-3 {
+    animation-delay: 140ms;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .menu-panel,
+  .btn {
+    transition-property: opacity, background-color, color;
+  }
+
+  .btn:active {
+    transform: none;
+  }
+}
+
+@keyframes settle {
+  from {
+    transform: translateY(28px);
+  }
+}
+
+dialog::backdrop {
+  background-color: rgb(12 43 64 / 0.82);
 }

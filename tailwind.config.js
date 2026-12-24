@@ -4,6 +4,8 @@ export default {
     "./index.html",
     "./src/react-app/**/*.{js,ts,jsx,tsx}",
   ],
+  // Hover só em aparelhos com mouse: no toque ele "gruda" depois do tap.
+  future: { hoverOnlyWhenSupported: true },
   theme: {
     extend: {
       colors: {
@@ -20,18 +22,20 @@ export default {
           DEFAULT: '#FFC744',
           light: '#FFE8B3',
         },
-        neutral: {
-          100: '#F5F5F5',
-          200: '#E0E0E0',
-          300: '#BDBDBD',
-        },
-        text: {
-          DEFAULT: '#333333',
-        },
+        // Neutros derivados do azul institucional
+        ink: '#0C2B40',
+        slate: '#3D586A',
+        mist: '#EEF5FA',
+        line: '#C7D7E3',
+        field: '#6F8899',
+        sky: '#D5E8F7',
       },
       fontFamily: {
-        sans: ['Inter', 'system-ui', 'sans-serif'],
-        display: ['Poppins', 'sans-serif'],
+        sans: ['"Inter Variable"', 'system-ui', 'sans-serif'],
+        display: ['Poppins', '"Inter Variable"', 'sans-serif'],
+      },
+      transitionTimingFunction: {
+        out: 'cubic-bezier(0.23, 1, 0.32, 1)',
       },
     },
   },

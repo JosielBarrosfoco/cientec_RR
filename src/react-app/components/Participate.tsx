@@ -1,77 +1,35 @@
-import { Handshake, BookOpen, Briefcase, Sprout, ArrowRight } from 'lucide-react';
+const ways = [
+  { title: 'Parcerias Institucionais', description: 'Conecte sua organização a iniciativas de inovação, educação e desenvolvimento regional.', cta: 'Conversar sobre parceria', href: '#contato' },
+  { title: 'Assessoria e Projetos', description: 'Conheça as possibilidades de assessoria técnica, estudos e desenvolvimento de projetos.', cta: 'Conhecer as áreas', href: '#areas' },
+  { title: 'Capacitações e Eventos', description: 'Acompanhe as experiências em formação empreendedora, tecnologia e troca de conhecimentos.', cta: 'Ver registros', href: '#resultados' },
+  { title: 'Assistência Técnica Rural', description: 'Entre em contato sobre ações de Assistência Técnica e Extensão Rural (ATER).', cta: 'Falar com a equipe', href: '#contato' },
+];
 
 export default function Participate() {
-  const ways = [
-    { icon: Handshake, title: 'Parcerias Institucionais', description: 'Conecte sua organização a iniciativas de inovação, educação e desenvolvimento regional.', cta: 'Conversar sobre parceria', href: '#contato' },
-    { icon: Briefcase, title: 'Assessoria e Projetos', description: 'Conheça as possibilidades de assessoria técnica, estudos e desenvolvimento de projetos.', cta: 'Conhecer as áreas', href: '#areas' },
-    { icon: BookOpen, title: 'Capacitações e Eventos', description: 'Acompanhe as experiências em formação empreendedora, tecnologia e troca de conhecimentos.', cta: 'Ver registros', href: '#resultados' },
-    { icon: Sprout, title: 'Assistência Técnica Rural', description: 'Entre em contato sobre ações de Assistência Técnica e Extensão Rural (ATER).', cta: 'Falar com a equipe', href: '#contato' },
-  ];
-
   return (
-    <section id="participar" className="py-24 bg-white">
-      <div className="max-w-7xl mx-auto px-6 lg:px-8">
-        <div className="text-center mb-16">
-          <div className="inline-block px-4 py-2 bg-neutral-100 rounded-full border border-neutral-200 mb-6">
-            <span className="text-sm font-semibold text-primary">Faça Parte</span>
-          </div>
-          <h2 className="font-display text-4xl lg:text-5xl font-bold text-primary-dark mb-4">
-            Como Participar
-          </h2>
-          <p className="text-xl text-text/80 max-w-3xl mx-auto">
-            Saiba como se conectar às frentes de atuação do CIENTEC-RR
+    <section id="participar" className="on-blue bg-primary-dark py-20 text-white lg:py-28">
+      <div className="shell grid gap-12 lg:grid-cols-[1fr_1.7fr] lg:gap-20">
+        <div>
+          <h2 className="section-title text-white">Como participar</h2>
+          <p className="mt-6 max-w-[30rem] text-lg leading-relaxed text-sky">
+            Saiba como se conectar às frentes de atuação do CIENTEC-RR.
           </p>
         </div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 mb-16">
-          {ways.map((way, index) => {
-            const Icon = way.icon;
-            return (
-              <div
-                key={index}
-                className="bg-white p-8 rounded-2xl border border-neutral-200 hover:border-primary-light hover:shadow-xl transition-all duration-300 group"
+        <ul className="grid gap-x-12 gap-y-10 sm:grid-cols-2">
+          {ways.map((way) => (
+            <li key={way.title}>
+              <h3 className="font-display text-xl font-semibold leading-snug">{way.title}</h3>
+              <p className="mt-2 leading-relaxed text-sky">{way.description}</p>
+              <a
+                href={way.href}
+                className="mt-1 inline-block py-2 font-semibold text-complement underline decoration-complement/50 underline-offset-4 transition-colors hover:decoration-complement"
               >
-                <div className="w-16 h-16 bg-primary-light/10 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-primary group-hover:scale-110 transition-all duration-300">
-                  <Icon className="text-primary group-hover:text-white transition-colors" size={32} />
-                </div>
-                <h3 className="text-2xl font-bold text-primary-dark mb-3">
-                  {way.title}
-                </h3>
-                <p className="text-text/80 leading-relaxed mb-6">
-                  {way.description}
-                </p>
-                <a href={way.href} className="inline-flex items-center text-primary hover:text-accent font-semibold transition-colors group">
-                  {way.cta}
-                  <ArrowRight className="ml-2 group-hover:translate-x-1 transition-transform" size={16} />
-                </a>
-              </div>
-            );
-          })}
-        </div>
-
-        {/* CTA Banner */}
-        <div className="relative bg-gradient-to-r from-primary to-accent rounded-3xl p-12 lg:p-16 overflow-hidden">
-          <div className="absolute inset-0 opacity-10">
-            <div className="absolute top-0 right-0 w-64 h-64 bg-white rounded-full blur-3xl"></div>
-            <div className="absolute bottom-0 left-0 w-96 h-96 bg-complement rounded-full blur-3xl"></div>
-          </div>
-          
-          <div className="relative text-center text-white">
-            <h3 className="font-display text-3xl lg:text-4xl font-bold mb-4">
-              Pronto para fazer a diferença?
-            </h3>
-            <p className="text-xl mb-8 opacity-95 max-w-2xl mx-auto">
-              Entre em contato conosco e descubra como podemos trabalhar juntos para transformar o futuro
-            </p>
-            <a
-              href="#contato"
-              className="inline-flex items-center px-8 py-4 bg-white text-primary font-bold rounded-full hover:shadow-2xl transform hover:scale-105 transition-all duration-300"
-            >
-              Fale Conosco
-              <ArrowRight className="ml-2" size={20} />
-            </a>
-          </div>
-        </div>
+                {way.cta}
+              </a>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );

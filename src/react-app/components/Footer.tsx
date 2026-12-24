@@ -1,79 +1,64 @@
-import { Instagram, Mail, Phone, MapPin } from 'lucide-react';
+import { contact, navigation } from '@/react-app/content/site';
 
 export default function Footer() {
   return (
-    <footer className="bg-primary-dark text-white">
-      <div className="max-w-7xl mx-auto px-6 lg:px-8 py-16">
-        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
-          {/* About */}
-          <div className="lg:col-span-2">
-            <div className="flex items-center mb-4">
-              <img 
-                src="/images/logo-cientec.png" 
-                alt="CienTec - Centro de Inovação, Empreendedorismo e Tecnologia de Roraima" 
-                className="h-12 md:h-16 w-auto max-w-[240px] object-contain grayscale invert mix-blend-screen"
-              />
-            </div>
-            <p className="text-white/80 leading-relaxed mb-6 max-w-md">
-              Desde 2024, o CIENTEC-RR conecta educação, inovação, empreendedorismo e assistência técnica rural ao desenvolvimento sustentável de Roraima.
+    <footer className="border-t border-line bg-white">
+      <div className="shell py-14">
+        <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-[1.8fr_1fr_1.2fr]">
+          <div>
+            <img
+              src="/images/logo-cientec.png"
+              alt="CIENTEC — Centro de Inovação, Empreendedorismo e Tecnologia de Roraima"
+              width={500}
+              height={206}
+              loading="lazy"
+              className="h-16 w-auto"
+            />
+            <p className="mt-5 max-w-[28rem] leading-relaxed text-slate">
+              Liderança e inovação para um futuro sustentável: educação, inovação, empreendedorismo e assistência técnica
+              rural a serviço do desenvolvimento de Roraima.
             </p>
-            <div className="flex space-x-3">
-              <a aria-label="Instagram do CIENTEC-RR" href="https://www.instagram.com/cientecroraima/" target="_blank" rel="noopener noreferrer" className="w-10 h-10 bg-white/10 rounded-lg flex items-center justify-center hover:bg-primary-light transition-colors">
-                <Instagram size={20} />
-              </a>
-            </div>
+            <a href={contact.instagramHref} target="_blank" rel="noopener noreferrer" className="link mt-2 inline-block py-2">
+              Instagram do CIENTEC-RR
+            </a>
           </div>
 
-          {/* Quick Links */}
-          <div>
-            <h4 className="font-bold text-lg mb-4">Links Rápidos</h4>
-            <ul className="space-y-3">
-              <li><a href="#sobre" className="text-white/80 hover:text-primary-light transition-colors">Sobre Nós</a></li>
-              <li><a href="#areas" className="text-white/80 hover:text-primary-light transition-colors">Áreas de Atuação</a></li>
-              <li><a href="#resultados" className="text-white/80 hover:text-primary-light transition-colors">Resultados e Evidências</a></li>
-              <li><a href="#diretoria" className="text-white/80 hover:text-primary-light transition-colors">Diretoria</a></li>
-              <li><a href="#participar" className="text-white/80 hover:text-primary-light transition-colors">Como Participar</a></li>
-              <li><a href="#contato" className="text-white/80 hover:text-primary-light transition-colors">Contato</a></li>
+          <nav aria-label="Rodapé">
+            <h2 className="font-semibold text-primary-dark">Navegação</h2>
+            <ul className="mt-2">
+              {[...navigation, { name: 'Contato', href: '#contato' }].map((item) => (
+                <li key={item.href}>
+                  <a href={item.href} className="inline-block py-1.5 text-slate underline-offset-4 hover:text-primary hover:underline">
+                    {item.name}
+                  </a>
+                </li>
+              ))}
             </ul>
-          </div>
+          </nav>
 
-          {/* Contact Info */}
           <div>
-            <h4 className="font-bold text-lg mb-4">Contato</h4>
-            <ul className="space-y-3">
-              <li className="flex items-start space-x-2">
-                <MapPin size={18} className="text-primary-light flex-shrink-0 mt-0.5" />
-                <span className="text-white/80 text-sm">Av. Brigadeiro Eduardo Gomes, 74<br />Bairro dos Estados<br />Boa Vista-Roraima<br />CEP: 69.305-455</span>
-              </li>
-              <li className="flex items-center space-x-2">
-                <Phone size={18} className="text-primary-light flex-shrink-0" />
-                <span className="text-white/80 text-sm">+55 (95) 99159-7963</span>
-              </li>
-              <li className="flex items-center space-x-2">
-                <Mail size={18} className="text-primary-light flex-shrink-0" />
-                <span className="text-white/80 text-sm">cientecrr@gmail.com</span>
-              </li>
-            </ul>
+            <h2 className="font-semibold text-primary-dark">Contato</h2>
+            <address className="mt-3 not-italic leading-relaxed text-slate">
+              Av. Brigadeiro Eduardo Gomes, 74
+              <br />
+              Bairro dos Estados, Boa Vista/RR
+              <br />
+              CEP 69305-455
+              <br />
+              <a href={contact.phoneHref} className="inline-block py-1 underline-offset-4 hover:text-primary hover:underline">{contact.phoneLabel}</a>
+              <br />
+              <a href={`mailto:${contact.email}`} className="inline-block py-1 underline-offset-4 hover:text-primary hover:underline">{contact.email}</a>
+            </address>
           </div>
         </div>
 
-        <div className="border-t border-white/10 pt-8 mt-8">
-          <div className="flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0">
-            <p className="text-white/60 text-sm text-center md:text-left">
-              &copy; {new Date().getFullYear()} CienTec. Todos os direitos reservados.
-            </p>
-            <div className="flex flex-col md:flex-row items-center space-y-2 md:space-y-0 md:space-x-6 text-sm text-white/60">
-              
-              <a 
-                href="https://plagesystem.com.br/" 
-                target="_blank" 
-                rel="noopener noreferrer"
-                className="hover:text-primary-light transition-colors"
-              >
-                Desenvolvido por <span className="font-semibold text-white">PLAGE SYSTEM</span>
-              </a>
-            </div>
-          </div>
+        <div className="mt-12 flex flex-col gap-3 border-t border-line pr-16 pt-6 text-[0.9375rem] text-slate md:flex-row md:justify-between">
+          <p>
+            © CIENTEC-RR. CNPJ 58.420.002/0001-10. Todos os direitos reservados.
+          </p>
+          <a href="https://plagesystem.com.br/" target="_blank" rel="noopener noreferrer" className="hover:text-primary">
+            Desenvolvido por <span className="font-semibold text-ink">PLAGE SYSTEM</span>
+          </a>
         </div>
       </div>
     </footer>

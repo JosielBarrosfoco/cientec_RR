@@ -8,9 +8,8 @@ import { mochaPlugins } from "@getmocha/vite-plugins";
 const isVercel = process.env.VERCEL === "1" || process.env.VERCEL_ENV;
 
 export default defineConfig({
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   plugins: [
-    ...mochaPlugins(process.env as any),
+    ...mochaPlugins(process.env as Record<string, string>),
     react(),
     // Apenas adiciona o plugin do Cloudflare se não estiver no Vercel
     ...(isVercel ? [] : [cloudflare()]),

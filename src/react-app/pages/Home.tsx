@@ -13,13 +13,15 @@ export default function Home() {
   return (
     <div className="min-h-screen">
       <Header />
-      <Hero />
-      <About />
-      <Services />
-      <Evidence />
-      <Team />
-      <Participate />
-      <Contact />
+      <main id="conteudo">
+        <Hero />
+        <About />
+        <Services />
+        <Evidence />
+        <Team />
+        <Participate />
+        <Contact />
+      </main>
       <Footer />
       <WhatsAppButton />
     </div>

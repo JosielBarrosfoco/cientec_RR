@@ -8,3 +8,10 @@ node_modules/
 .vercel/
 coverage/
 *.log
+test-results/
+playwright-report/
+.playwright-mcp/
+
+# Skills de design instaladas por scripts/instalar-skills.sh
+.claude/skills/
+skills-lock.json
