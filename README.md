@@ -30,5 +30,6 @@ existem respondem com `public/404.html` e status 404.
 
 - `.mcp.json` ativa os servidores MCP do Playwright e do Figma. No primeiro uso, rode `/mcp` para entrar na conta do Figma.
 - `sh scripts/instalar-skills.sh` instala as skills [Emil Kowalski](https://github.com/emilkowalski/skills),
-  [Impeccable](https://github.com/pbakaus/impeccable) e [Taste](https://github.com/Leonxlnx/taste-skill). A Taste inclui
+  [Impeccable](https://github.com/pbakaus/impeccable), [SVG Animation](https://github.com/iart-ai/web-animation-skills)
+  e [Taste](https://github.com/Leonxlnx/taste-skill). A Taste inclui
   um hook que roda um script ao fim de cada resposta; revise antes de usar.

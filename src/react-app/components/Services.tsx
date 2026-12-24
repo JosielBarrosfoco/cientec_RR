@@ -1,3 +1,4 @@
+import HexIcon from '@/react-app/components/HexIcon';
 import { photo } from '@/react-app/content/site';
 import { BookOpen, Lightbulb, Sprout, FileText, Globe, Calendar, TrendingUp, Briefcase, MonitorSmartphone } from 'lucide-react';
 
@@ -34,9 +35,9 @@ export default function Services() {
         </div>
 
         <ul className="divide-y divide-line border-y border-line">
-          {services.map(({ icon: Icon, title, description }) => (
-            <li key={title} className="grid grid-cols-[2rem_1fr] gap-x-4 gap-y-1 py-5 sm:grid-cols-[2rem_15rem_1fr] sm:gap-x-6">
-              <Icon className="mt-0.5 text-primary" size={24} strokeWidth={1.75} aria-hidden="true" />
+          {services.map(({ icon, title, description }) => (
+            <li key={title} className="grid grid-cols-[3rem_1fr] gap-x-4 gap-y-1 py-4 sm:grid-cols-[3rem_15rem_1fr] sm:items-center sm:gap-x-6">
+              <HexIcon icon={icon} className="row-span-2 text-primary-dark sm:row-span-1 [&_.hex-shape]:fill-white [&_.hex-shape]:stroke-primary-light" />
               <h3 className="text-lg font-semibold leading-snug text-primary-dark">{title}</h3>
               <p className="col-start-2 leading-relaxed text-slate sm:col-start-3">{description}</p>
             </li>

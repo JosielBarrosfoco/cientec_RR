@@ -27,7 +27,7 @@ export default function Evidence() {
   return (
     <section id="resultados" className="bg-white py-20 lg:py-28">
       <div className="shell">
-        <div className="grid gap-8 lg:grid-cols-[1.35fr_1fr] lg:items-end lg:gap-20">
+        <div className="grid gap-8 lg:grid-cols-[1.35fr_1fr] lg:items-start lg:gap-20">
           <div>
             <h2 className="section-title">Resultados e evidências</h2>
             <p className="mt-6 max-w-[40rem] text-lg leading-relaxed text-slate">
@@ -35,9 +35,22 @@ export default function Evidence() {
               ações realizadas em 2025 e 2026, apresentados no portfólio institucional.
             </p>
           </div>
-          <p className="font-display text-xl font-semibold leading-snug text-primary-dark lg:text-2xl lg:leading-snug">
-            Mais de 300 pessoas beneficiadas e mais de 600 horas de aprendizado prático.
-          </p>
+          <div>
+            {/* 30 colunas x 10 linhas = 300 pontos */}
+            <svg viewBox="0 0 360 120" className="crowd h-auto w-full max-w-[28rem]" aria-hidden="true">
+              <defs>
+                <pattern id="pessoas" width="12" height="24" patternUnits="userSpaceOnUse">
+                  <circle cx="3.5" cy="6" r="3.1" fill="#007ACC" />
+                  <circle cx="8.5" cy="18" r="3.1" fill="#004B82" />
+                </pattern>
+              </defs>
+              <rect width="360" height="120" fill="url(#pessoas)" />
+            </svg>
+            <p className="mt-5 font-display text-xl font-semibold leading-snug text-primary-dark lg:text-2xl lg:leading-snug">
+              Mais de 300 pessoas beneficiadas e mais de 600 horas de aprendizado prático.
+            </p>
+            <p className="mt-1 text-slate">São 300 pontos, um para cada pessoa.</p>
+          </div>
         </div>
 
         <div className="mt-10 flex flex-wrap gap-2" role="group" aria-label="Filtrar registros por área">
@@ -99,15 +112,6 @@ export default function Evidence() {
             Ver todos os {records.length} registros
           </button>
         )}
-
-        <div className="mt-16 grid gap-4 rounded-2xl bg-mist p-6 sm:p-10 lg:grid-cols-[1fr_1.9fr] lg:gap-16">
-          <h3 className="font-display text-2xl font-semibold leading-snug text-primary-dark">Olhando para o futuro</h3>
-          <p className="max-w-[44rem] text-lg leading-relaxed text-slate">
-            Entre as frentes estratégicas previstas estão a inserção digital, a internacionalização de empresas
-            roraimenses e a formação em logística e integração fronteiriça, em paralelo à ampliação das ações de
-            Assistência Técnica e Extensão Rural (ATER).
-          </p>
-        </div>
       </div>
 
       <dialog

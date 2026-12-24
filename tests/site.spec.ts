@@ -74,6 +74,17 @@ test("a seção de parceiros mostra os três logotipos", async ({ page }) => {
   }
 });
 
+test("a seção de futuro mostra o mapa e as quatro frentes, com ou sem animação", async ({ page }) => {
+  for (const reducedMotion of ["no-preference", "reduce"] as const) {
+    await page.emulateMedia({ reducedMotion });
+    await page.goto("/");
+    const section = page.locator("#futuro");
+    await section.scrollIntoViewIfNeeded();
+    await expect(section.getByRole("img", { name: /Mapa de Roraima/ })).toBeVisible();
+    await expect(section.getByRole("listitem")).toHaveCount(4);
+  }
+});
+
 test("o portfólio filtra, expande e abre a fotografia", async ({ page }) => {
   await page.goto("/");
   const items = page.locator("#resultados li:visible");

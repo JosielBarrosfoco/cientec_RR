@@ -1,3 +1,5 @@
+import { photo } from '@/react-app/content/site';
+
 const values = [
   'Inovação e excelência',
   'Sustentabilidade',
@@ -16,6 +18,15 @@ export default function About() {
             Fundado em 2024, o Centro de Inovação, Empreendedorismo e Tecnologia de Roraima <span className="whitespace-nowrap">(CIENTEC-RR)</span> conecta
             produtores rurais, empreendedores e comunidades a conhecimento científico, capacitações e soluções de gestão.
           </p>
+          <img
+            src={photo('evento-interacao-2026')}
+            alt="Equipe sentada junto a uma mesa com amostras de minerais identificadas"
+            width={768}
+            height={576}
+            loading="lazy"
+            decoding="async"
+            className="mt-10 aspect-[4/3] w-full rounded-xl object-cover"
+          />
         </div>
 
         <div>
@@ -37,7 +48,10 @@ export default function About() {
               <h3 className="font-semibold text-accent">Valores</h3>
               <ul className="mt-2 space-y-2 leading-relaxed text-slate">
                 {values.map((value) => (
-                  <li key={value}>{value}</li>
+                  <li key={value} className="flex gap-3">
+                    <span className="hex mt-1.5 h-3.5 shrink-0 bg-complement" aria-hidden="true" />
+                    {value}
+                  </li>
                 ))}
               </ul>
             </div>
