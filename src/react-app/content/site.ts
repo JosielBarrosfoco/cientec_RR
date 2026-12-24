@@ -74,6 +74,8 @@ export const partners = [
 export const news = [
   {
     source: 'Folha BV',
+    image: { src: '/images/noticias/premio-comercial-360-folha-bv.jpg', width: 960, height: 851, alt: 'Luci Campelo e Josiel Barros com o troféu e a bandeira do CIENTEC no evento Indústria 5.0, em Brasília' },
+    credit: 'Foto: arquivo pessoal',
     date: '2026-12-11',
     dateLabel: '11 de dezembro de 2026',
     title: 'Projeto de Roraima está entre oito iniciativas nacionais selecionadas para impulsionar pequenos negócios',
@@ -81,6 +83,9 @@ export const news = [
   },
   {
     source: 'MDIC',
+    image: { src: '/images/noticias/premiacao-ecommerce-br-mdic.jpg', width: 900, height: 600, alt: 'Duas participantes conversam com o público ao lado da mesa com os troféus do E-commerce.BR' },
+    credit: 'Foto: ABDI, via MDIC',
+    license: { label: 'CC BY-ND 3.0', href: 'https://creativecommons.org/licenses/by-nd/3.0/deed.pt-br' },
     date: '2026-12-09',
     dateLabel: '9 de dezembro de 2026',
     title: 'MDIC premia projetos para expansão regional do comércio eletrônico, com atendimento a 1,7 mil pequenos negócios',
@@ -88,6 +93,8 @@ export const news = [
   },
   {
     source: 'ABDI',
+    image: { src: '/images/noticias/premiados-ecommerce-br-abdi.jpg', width: 900, height: 600, alt: 'Grupo de premiados do E-commerce.BR posa com os troféus diante do telão do evento Indústria 5.0' },
+    credit: 'Foto: ABDI',
     date: '2026-12-08',
     dateLabel: '8 de dezembro de 2026',
     title: 'ABDI e MDIC premiam soluções que impulsionam o comércio eletrônico de pequenos negócios',

@@ -74,20 +74,42 @@ export default function Awards() {
         </div>
 
         <h3 className="mt-14 font-display text-xl font-semibold lg:mt-16">Leia nas notícias</h3>
-        <ul className="mt-5 grid gap-x-10 lg:grid-cols-3">
+        <ul className="mt-6 grid gap-x-8 gap-y-12 md:grid-cols-3">
           {news.map((item) => (
-            <li key={item.href} className="border-t border-white/30">
-              <a href={item.href} target="_blank" rel="noopener noreferrer" className="group block h-full py-5">
-                <p className="flex items-baseline justify-between gap-4 text-[0.9375rem] text-sky">
+            <li key={item.href}>
+              <a href={item.href} target="_blank" rel="noopener noreferrer" className="group block">
+                <span className="block overflow-hidden rounded-xl">
+                  <img
+                    src={item.image.src}
+                    alt={item.image.alt}
+                    width={item.image.width}
+                    height={item.image.height}
+                    loading="lazy"
+                    decoding="async"
+                    className="news-photo aspect-[3/2] w-full object-cover object-[50%_35%]"
+                  />
+                </span>
+                <span className="mt-4 flex flex-wrap items-baseline justify-between gap-x-4 text-[0.9375rem] text-sky">
                   <span className="font-semibold text-complement">{item.source}</span>
                   <time dateTime={item.date}>{item.dateLabel}</time>
-                </p>
-                <p className="mt-2 font-semibold leading-snug underline decoration-transparent underline-offset-4 transition-colors group-hover:decoration-white">
+                </span>
+                <span className="mt-2 block text-lg font-semibold leading-snug underline decoration-transparent underline-offset-4 transition-colors group-hover:decoration-white">
                   {item.title}
                   <ArrowUpRight size={18} className="ml-1 inline-block align-text-bottom text-complement" aria-hidden="true" />
                   <span className="sr-only"> (abre em nova aba)</span>
-                </p>
+                </span>
               </a>
+              <p className="mt-2 text-sm text-sky">
+                {item.credit}
+                {item.license && (
+                  <>
+                    {', '}
+                    <a href={item.license.href} target="_blank" rel="noopener noreferrer license" className="underline underline-offset-2">
+                      {item.license.label}
+                    </a>
+                  </>
+                )}
+              </p>
             </li>
           ))}
         </ul>

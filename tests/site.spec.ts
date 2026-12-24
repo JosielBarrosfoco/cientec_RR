@@ -78,7 +78,8 @@ test("premiações e notícias aparecem com os links corretos", async ({ page })
   await page.goto("/");
   const section = page.locator("#premiacoes");
   await expect(section.getByRole("heading", { name: /Comercial 360 é premiado/ })).toBeVisible();
-  for (const [name, host] of [[/Folha BV/, "folhabv.com.br"], [/^MDIC/, "gov.br/mdic"], [/^ABDI/, "abdi.com.br"]] as const) {
+  await expect(section.locator("li img")).toHaveCount(3);
+  for (const [name, host] of [[/Folha BV/, "folhabv.com.br"], [/MDIC premia projetos/, "gov.br/mdic"], [/ABDI e MDIC premiam/, "abdi.com.br"]] as const) {
     await expect(section.getByRole("link", { name })).toHaveAttribute("href", new RegExp(`^https://www\\.${host.replaceAll(".", "\\.")}`));
   }
 });
